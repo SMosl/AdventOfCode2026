@@ -9,13 +9,12 @@ def main(part):
     with open(f"{dir_path}/input.txt", "r") as f:
         while(len(line := f.readline().strip()) != 0):
             counts[int(line)] += 1
-        sorted_counts = list({key: value for key,
-                         value in sorted(counts.items(),
-                                         key=lambda item: item[1])})
+        sorted_counts = sorted(counts.items(), key=lambda item: item[1])
+    
     if part == 1:
-        return(sorted_counts[-1]*sorted_counts[-2]*sorted_counts[-3])
+        return(sorted_counts[-1][0]*sorted_counts[-2][0]*sorted_counts[-3][0])
     else:
-        return(sorted_counts[0]*sorted_counts[1]*sorted_counts[2])
+        return(sorted_counts[0][0]*sorted_counts[1][0]*sorted_counts[2][0])
 
 if __name__ == "__main__":
     start_time = time.time()
