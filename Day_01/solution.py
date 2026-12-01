@@ -10,11 +10,8 @@ def main(part):
         while(len(line := f.readline().strip()) != 0):
             counts[int(line)] += 1
         sorted_counts = sorted(counts.items(), key=lambda item: item[1])
-    
-    if part == 1:
-        return(sorted_counts[-1][0]*sorted_counts[-2][0]*sorted_counts[-3][0])
-    else:
-        return(sorted_counts[0][0]*sorted_counts[1][0]*sorted_counts[2][0])
+
+    return(sorted_counts[part - 2][0]*sorted_counts[part * part - 3][0]*sorted_counts[part * 5 - 8][0])
 
 if __name__ == "__main__":
     start_time = time.time()
